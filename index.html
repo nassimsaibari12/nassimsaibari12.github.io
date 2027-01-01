@@ -55,7 +55,7 @@ nav .logo{margin-right:auto;color:var(--ink);font-weight:800;font-size:19px;lett
 .lg{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center;margin-top:16px}.bar{height:7px;border-radius:9px;background:#262a3d}.bar i{display:block;height:100%;border-radius:9px;background:var(--g)}
 .band{background:var(--bg) radial-gradient(55% 100% at 80% 100%,#1b2c7a 0,#0e0f1300 75%) no-repeat bottom/100% 760px}.band+.band,main{border-top:1px solid var(--line)}footer{border-top:1px solid var(--line)}
 footer dl{display:flex;flex-wrap:wrap;gap:18px;margin-top:36px}footer dl div{flex:1 1 300px;background:#0d0e11e6;border:1px solid var(--line);border-radius:22px;padding:22px 26px}
-footer dt{color:var(--soft);font-size:15px}footer dd a{display:inline-block;padding:6px 0;font-size:clamp(18px,2vw,25px);font-weight:700;letter-spacing:-.02em;text-decoration:none;overflow-wrap:anywhere}footer dd a:hover{text-decoration:underline}
+footer dt{color:var(--soft);font-size:15px}footer dd a{display:inline-block;padding:9px 0;font-size:clamp(18px,2vw,25px);font-weight:700;letter-spacing:-.02em;text-decoration:none;overflow-wrap:anywhere}footer dd a:hover{text-decoration:underline}
 .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;margin-top:clamp(40px,6vw,80px);font-size:14px;color:var(--soft)}
 dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#090a0d;color:var(--ink)}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -63,7 +63,7 @@ dialog header{display:flex;align-items:center;gap:8px;padding:12px max(16px,2vw)
 .round{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.round:hover{border-color:var(--ink)}
 .see{overflow:auto;padding:0 16px 20px;display:grid;place-items:center}.see img{width:auto;max-width:100%;max-height:calc(100dvh - 104px);border-radius:10px}
 @media(max-width:860px){.hero .in,.head,.cv{grid-template-columns:minmax(0,1fr)}.me{width:min(100%,460px)}#grid{columns:2;column-gap:12px}.shot{margin-bottom:12px;border-radius:16px}}
-@media(max-width:600px){nav .l{display:none}.cards{grid-template-columns:minmax(0,1fr)}.shot span{padding:10px 12px 12px;font-size:15px}.shot i{display:none}.jobs li{grid-template-columns:minmax(0,1fr)}.see img{max-height:none}}
+@media(max-width:600px){html{scroll-padding-top:128px}nav{flex-wrap:wrap;gap:0;padding-top:10px}nav .l{order:1;flex:1 0 30%;justify-content:center;font-size:15px}nav .logo{flex:1 0 calc(100% - 165px);margin:0}.acts .btn{flex:1 1 100%}.cards{grid-template-columns:minmax(0,1fr)}.shot span{padding:10px 12px 12px;font-size:15px}.shot i{display:none}.jobs li{grid-template-columns:minmax(0,1fr)}.see img{max-height:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -125,6 +125,9 @@ const show=i=>{at=(i+set.length)%set.length;const k=set[at];$('big').src=`img/${
 $('grid').onclick=e=>{const b=e.target.closest('.shot');if(!b)return;set=[...$('grid').children].map(x=>x.dataset.k);show(set.indexOf(b.dataset.k));box.showModal()};
 $('bp').onclick=()=>show(at-1);$('bn').onclick=()=>show(at+1);$('bx').onclick=()=>box.close();
 box.addEventListener('click',e=>{if(e.target.className=='see')box.close()});
+let tx=null,ty=0;
+box.addEventListener('touchstart',e=>{const t=e.touches;tx=t.length==1&&(window.visualViewport?.scale??1)<1.05?t[0].clientX:null;ty=t[0].clientY},{passive:true});
+box.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],x=t.clientX-tx,y=t.clientY-ty;tx=null;if(Math.abs(x)>50&&Math.abs(x)>2*Math.abs(y))show(at+(x<0?1:-1))},{passive:true});
 box.addEventListener('keydown',e=>{if(e.key=='ArrowRight')show(at+1);if(e.key=='ArrowLeft')show(at-1)});
 }
 </script>
